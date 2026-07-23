@@ -1,0 +1,48 @@
+server:
+  port: 8083
+  tomcat:
+    threads:
+      max: 400
+      min-spare: 40
+
+spring:
+  application:
+    name: url-shortener-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/urlshortener?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&rewriteBatchedStatements=true
+    username: ${DB_USER:root}
+    password: ${DB_PASS:root}
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 10
+      connection-timeout: 3000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+    open-in-view: false
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 1500ms
+      lettuce:
+        pool:
+          max-active: 64
+          max-idle: 32
+          min-idle: 8
+
+app:
+  cache:
+    ttl-hours: 24
+    stampede-lock-seconds: 5
+  base-url: "http://localhost:8083/"
